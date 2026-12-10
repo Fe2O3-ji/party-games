@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check room.js && node --check rules.js && node --check stats.js && node --check public/app.js",
+    "check": "node --check server.js && node --check src/room.js && node --check src/rules.js && node --check src/stats.js && node --check src/stats-page.js && node --check public/app.js",
     "test": "node --test"
   }
 }

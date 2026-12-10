@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const enabled = process.env.STATS_ENABLED !== '0';
-const STATS_FILE = process.env.STATS_FILE || path.resolve(__dirname, 'data', 'stats.json');
+const STATS_FILE = process.env.STATS_FILE || path.resolve(__dirname, '..', 'data', 'stats.json');
 const MAX_EVENTS = 200;
 
 function emptyStats() {

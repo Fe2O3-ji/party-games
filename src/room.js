@@ -38,7 +38,7 @@ const DEFAULT_MATCH_THEMES = [
   '下班路上', '冬天', '第一次见面', '游乐园', '电影', '迟到',
   '早餐', '搬家', '散步', '节日',
 ];
-const THEMES_FILE = path.resolve(__dirname, 'data', 'themes.json');
+const THEMES_FILE = path.resolve(__dirname, '..', 'data', 'themes.json');
 
 function loadMatchThemes() {
   try {
