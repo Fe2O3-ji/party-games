@@ -457,8 +457,8 @@ function entryView(s) {
             <input id="entryCode" type="text" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="例如 123456" autocomplete="off" required>
           </label>
           <label class="field">
-            <span>你的名字</span>
-            <input id="entryName" type="text" maxlength="12" value="${esc(savedName)}" placeholder="写个名字" autocomplete="off" required>
+            <span>你的昵称</span>
+            <input id="entryName" type="text" maxlength="12" value="${esc(savedName)}" placeholder="建议使用化名" autocomplete="off" required>
           </label>
           <button class="btn red" type="submit">${isCreate ? '创建并进入' : '加入房间'}</button>
         </form>
@@ -466,7 +466,7 @@ function entryView(s) {
           ? '房间码由你定,不能和现有房间重复;进入大厅后再选游戏。'
           : '输入房主给你的房间码。游戏已经开始时会进入旁观模式。'}</p>
       </section>
-      <p class="pick-note">最多 50 间房 · 创建后把房间码发给朋友</p>
+      <p class="pick-note">建议使用化名。开服者可启用本地昵称统计。</p>
       <div class="foot">同一房间 · 一个房主 · 随时开新局</div>
     </div>`;
 }
@@ -918,13 +918,13 @@ function voteView(s) {
 
     voteBody = `
       <h2 class="vote-title">谁把话带歪了?</h2>
-      <p class="hint" style="margin-top:4px">选出本回合最猪的人。</p>
+      <p class="hint" style="margin-top:4px">投票选出本回合最意外的一棒。</p>
       <div class="vote-grid">${options}</div>
       <button class="btn red" id="castVote" disabled>就投他</button>`;
   }
 
   const moleHint = s.options.mole
-    ? '<p class="hint" style="text-align:center;margin:-4px 0 16px">本局有卧底。投完最猪后,还有一轮「猜卧底」。</p>'
+    ? '<p class="hint" style="text-align:center;margin:-4px 0 16px">本局有卧底。接龙投票结束后，还有一轮「猜卧底」。</p>'
     : '';
 
   return shell(s, `
@@ -1031,9 +1031,9 @@ function resultView(s) {
       <div class="tag">第 ${s.roundNo} 回合</div>
       <div class="pig-name">${winners.length ? esc(names) : '无人'}</div>
       ${winners.length
-        ? '<div class="stamp">最猪的人</div>'
+        ? '<div class="stamp">最意外的一棒</div>'
         : '<div class="stamp neutral">本轮无人夺魁</div>'}
-      <p class="hint">${winners.length ? '得票最多,荣获本回合「最猪」称号。' : '一票都没有,大家都很靠谱。'}</p>
+      <p class="hint">${winners.length ? '获得了本回合最多的接龙投票。' : '一票都没有,大家都很靠谱。'}</p>
     </section>
     ${moleBlock}
     ${s.spectator ? '' : '<button class="btn" id="againBtn">再来一局</button>'}
