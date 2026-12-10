@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **传声筒**(3–8 人):描述接龙,看一句话能跑多歪。
 - **默契挑战**(2–5 人):同一主题同时写词,直到全员同词。
 
-服务端只用 Node.js 内置模块,前端是原生 HTML/CSS/JS,零依赖、无构建步骤。规则见 `README.md`。每个房间有独立的状态、计时器和 SSE 客户端,房间之间完全隔离。
+服务端只用 Node.js 内置模块,前端是原生 HTML/CSS/JS,零依赖、无构建步骤。规则见 `docs/gameplay.md`。每个房间有独立的状态、计时器和 SSE 客户端,房间之间完全隔离。
 
 `docs/默契挑战-规则草案.md` 是默契挑战的设计记录;实际行为以代码为准。
 
@@ -30,7 +30,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 node server.js                 # 启动,默认 http://localhost:3000
 PORT=4000 node server.js       # 换端口
 npm start                      # 等价于 node server.js
-node --check server.js && node --check room.js && node --check rules.js && node --check public/app.js
+npm run check                  # 检查 JavaScript 语法
+npm test                       # 运行 Node.js 内置测试
 
 # 调试用:缩短回合计时和断线宽限期
 TURN_SECONDS=5 DISCONNECT_GRACE_MS=2000 node server.js
@@ -41,7 +42,7 @@ MATCH_SECONDS=5 MATCH_REVEAL_SECONDS=2 node server.js
 
 默认值:传声筒每棒 60 秒;默契挑战每轮 40 秒,揭晓页停留 8 秒;断线宽限 5 分钟。服务器跑在本机时,合盖/系统睡眠会暂停整个服务;长时间开桌可以用 `caffeinate -dimsu node server.js`。
 
-仓库没有自动化测试、lint 或构建配置。改动后需要启动服务,用多个浏览器窗口验证。注意同一浏览器的多个标签共享 localStorage 身份,模拟多人要用普通窗口 + 无痕窗口 + 另一浏览器。
+自动化测试位于 `test/`。修改界面或对局后还需用独立的浏览器会话验证。注意同一浏览器的多个标签共享 localStorage 身份,模拟多人要用普通窗口 + 无痕窗口 + 另一浏览器。
 
 至少覆盖:建房/加入、房间码唯一、6 位校验、6 人不能进默契挑战、房间之间状态隔离、旁观、空房回收与房间码复用、50 间上限、最后一人离开删除房间。
 
@@ -65,6 +66,7 @@ MATCH_SECONDS=5 MATCH_REVEAL_SECONDS=2 node server.js
 - 记录:`roomsCreated`、`playerJoins`、`spectatorJoins`、`gamesStarted` / `gamesFinished`、`players[name]`(joins / spectators / firstSeen / lastSeen)、最近 200 条 `events`。
 - `server.js` 在创建房间/加入玩家/旁观时调用 `stats.roomCreated` / `playerJoined` / `spectatorJoined`;`room.js` 通过 `onGameStart` / `onGameEnd` 回调记录开局/结束。
 - `GET /stats` 在 `server.js` 里直接渲染 HTML,**只允许本机回环地址**(127.0.0.1 / ::1);远程访问返回 403。所有名字必须 `escHtml()`。
+- `STATS_ENABLED=0` 关闭记录和统计页。经过本机反代时回环地址检查无法区分远程客户端，远程分享前关闭统计。
 - `data/stats.json` 包含玩家名字,已加入 `.gitignore`,不要提交;删文件即可清零。统计从功能启用后开始记录,无法补录历史。
 
 ### 单房引擎(room.js)

@@ -1,9 +1,14 @@
 {
-  "name": "chuanshengtong",
-  "version": "1.0.0",
+  "name": "party-games",
+  "version": "1.1.0",
   "private": true,
   "description": "传声筒 / 默契挑战 · 派对小游戏",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "check": "node --check server.js && node --check room.js && node --check rules.js && node --check stats.js && node --check public/app.js",
+    "test": "node --test"
   }
 }

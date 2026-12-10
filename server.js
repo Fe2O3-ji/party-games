@@ -17,7 +17,8 @@ const os = require('os');
 const { createRoom, json, clean } = require('./room');
 const stats = require('./stats');
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = process.env.PORT === '0' ? 0 : Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_DIR = path.resolve(__dirname, 'public');
 const MAX_ROOMS = 50;
 
@@ -263,6 +264,10 @@ function fmtTime(iso) {
 }
 
 function serveStats(req, res) {
+  if (!stats.enabled) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('统计功能已关闭。');
+  }
   const addr = req.socket.remoteAddress || '';
   const local = addr === '127.0.0.1' || addr === '::1' || addr === '::ffff:127.0.0.1';
   if (!local) {
@@ -290,7 +295,7 @@ function serveStats(req, res) {
   const phaseLabels = {
     lobby: '大厅',
     playing: '传声筒中',
-    vote: '最猪投票',
+    vote: '接龙投票',
     molevote: '猜卧底',
     result: '结算',
     match: '默契挑战中',
@@ -460,19 +465,19 @@ function lanIPs() {
   return out;
 }
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, HOST, () => {
+  const port = server.address().port;
   console.log('');
   console.log('  ┌────────────────────────────────────────────┐');
   console.log('  │  小游戏桌 · 多房间                         │');
   console.log('  └────────────────────────────────────────────┘');
-  console.log(`  本机:   http://localhost:${PORT}`);
-  for (const ip of lanIPs()) {
-    console.log(`  局域网: http://${ip}:${PORT}`);
+  console.log(`  本机:   http://localhost:${port}`);
+  if (HOST === '0.0.0.0') {
+    for (const ip of lanIPs()) {
+      console.log(`  局域网: http://${ip}:${port}`);
+    }
   }
   console.log('');
-  console.log('  公网联机(Cloudflare 临时隧道):');
-  console.log(`    cloudflared tunnel --url http://localhost:${PORT}`);
-  console.log('  或 ngrok:');
-  console.log(`    ngrok http ${PORT}`);
+  console.log('  远程联机与昵称统计设置见 README.md。');
   console.log('');
 });

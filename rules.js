@@ -38,7 +38,7 @@ const NUMBER_RE = /[0-9０-９一二三四五六七八九十百千万两零壹�
 const RESTRICTIONS = [
   {
     id: 'short5',
-    text: '只能用 5 个字描述',
+    text: '最多用 5 个字描述',
     check: (t) => charCount(t) <= 5,
   },
   {

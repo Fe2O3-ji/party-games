@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 
+const enabled = process.env.STATS_ENABLED !== '0';
 const STATS_FILE = process.env.STATS_FILE || path.resolve(__dirname, 'data', 'stats.json');
 const MAX_EVENTS = 200;
 
@@ -46,7 +47,7 @@ function load() {
   }
 }
 
-let data = load();
+const data = enabled ? load() : emptyStats();
 
 function save() {
   data.updatedAt = new Date().toISOString();
@@ -85,6 +86,7 @@ function addEvent(type, { room = '', name = '', mode = '' } = {}) {
 }
 
 function roomCreated(room, name) {
+  if (!enabled) return;
   data.roomsCreated += 1;
   data.playerJoins += 1;
   recordPlayer(name, 'player');
@@ -93,6 +95,7 @@ function roomCreated(room, name) {
 }
 
 function playerJoined(room, name) {
+  if (!enabled) return;
   data.playerJoins += 1;
   recordPlayer(name, 'player');
   addEvent('join', { room, name });
@@ -100,6 +103,7 @@ function playerJoined(room, name) {
 }
 
 function spectatorJoined(room, name) {
+  if (!enabled) return;
   data.spectatorJoins += 1;
   recordPlayer(name, 'spectator');
   addEvent('spectate', { room, name });
@@ -107,6 +111,7 @@ function spectatorJoined(room, name) {
 }
 
 function gameStarted(room, mode) {
+  if (!enabled) return;
   if (!data.gamesStarted[mode]) data.gamesStarted[mode] = 0;
   data.gamesStarted[mode] += 1;
   addEvent('start', { room, mode });
@@ -114,6 +119,7 @@ function gameStarted(room, mode) {
 }
 
 function gameEnded(room, mode) {
+  if (!enabled) return;
   if (!data.gamesFinished[mode]) data.gamesFinished[mode] = 0;
   data.gamesFinished[mode] += 1;
   addEvent('end', { room, mode });
@@ -125,6 +131,7 @@ function snapshot() {
 }
 
 module.exports = {
+  enabled,
   roomCreated,
   playerJoined,
   spectatorJoined,
