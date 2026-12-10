@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { checkRule, containsTarget, findRestriction, normalize } = require('../rules');
+const { checkRule, containsTarget, findRestriction, normalize } = require('../src/rules');
 
 test('词语判定统一处理空格、标点与大小写', () => {
   assert.equal(normalize('  ［夏天］AbC！'), '夏天abc');

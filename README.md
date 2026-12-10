@@ -38,7 +38,7 @@ npm run check
 npm test
 ```
 
-`server.js` 负责 HTTP、静态文件和房间路由。 `room.js` 维护单房间状态与计时，`rules.js` 定义文字判定，`public/` 是浏览器界面。服务器通过 SSE 向浏览器推送房间状态，浏览器通过 HTTP 提交操作。
+从 [架构与目录](docs/architecture.md) 可以找到 HTTP 入口、两种玩法共用的房间引擎、前端和统计模块。
 
 - [开发、提交流程与版本发布](CONTRIBUTING.md)
 - [变更记录](CHANGELOG.md)
